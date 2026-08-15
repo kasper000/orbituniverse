@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ORBIT UNIVERSE</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+</head>
+
+<body>
+
+    <canvas id="gameCanvas"></canvas>
+
+
+    <!-- HUD -->
+
+    <div id="hud">
+
+        <div class="hud-item">
+            SCORE
+            <span id="score">0</span>
+        </div>
+
+        <div class="hud-item">
+            ORBIT COINS
+            <span id="energy">0</span>
+        </div>
+
+        <div class="hud-item">
+            SHIELD
+            <span id="shield">100</span>
+        </div>
+
+    </div>
+
+
+    <!-- WALLET -->
+
+    <div id="walletPanel">
+
+        <div id="ton-connect"></div>
+
+        <div id="walletAddress">
+            NOT CONNECTED
+        </div>
+
+    </div>
+
+
+    <!-- LEADERBOARD -->
+
+    <div id="leaderboard">
+
+        <div class="leaderboard-title">
+            ORBIT LEADERBOARD
+        </div>
+
+        <div class="leaderboard-header">
+            <span>RANK</span>
+            <span>WALLET</span>
+            <span>SCORE</span>
+        </div>
+
+        <div id="leaderboardList">
+            NO PLAYERS YET
+        </div>
+
+    </div>
+
+
+    <!-- START SCREEN -->
+
+    <div id="startScreen">
+
+        <div class="ton-badge">
+            BUILT ON <strong>TON</strong>
+        </div>
+
+        <h1>ORBIT UNIVERSE</h1>
+
+        <p>
+            EXPLORE THE ORBIT UNIVERSE
+        </p>
+
+        <div class="ton-info">
+            Powered by the TON ecosystem
+        </div>
+
+        <button id="playButton">
+            LAUNCH
+        </button>
+
+        <div class="hint">
+            WASD / ARROW KEYS TO MOVE
+        </div>
+
+    </div>
+
+
+    <!-- GAME OVER -->
+
+    <div id="gameOver">
+
+        <h2>MISSION FAILED</h2>
+
+        <div id="finalScore">
+            SCORE 0 • ORBIT COINS 0
+        </div>
+
+        <button id="retryButton">
+            RETRY — 0.01 TON
+        </button>
+
+        <button id="freeRetryButton">
+            RETRY FREE
+        </button>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+

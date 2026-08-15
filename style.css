@@ -1,0 +1,505 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: #02020a;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: white;
+}
+
+#gameCanvas {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+}
+
+
+/* =========================
+   HUD
+========================= */
+
+#hud {
+    position: fixed;
+
+    top: 25px;
+    left: 25px;
+    right: 25px;
+
+    display: flex;
+    justify-content: space-between;
+
+    z-index: 10;
+
+    pointer-events: none;
+}
+
+.hud-item {
+    min-width: 120px;
+
+    padding: 10px 15px;
+
+    background: rgba(5, 5, 20, 0.65);
+
+    border: 1px solid rgba(130, 100, 255, 0.35);
+
+    border-radius: 10px;
+
+    backdrop-filter: blur(10px);
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    color: rgba(255,255,255,0.55);
+}
+
+.hud-item span {
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 20px;
+
+    letter-spacing: 1px;
+
+    color: white;
+}
+
+
+/* =========================
+   WALLET
+========================= */
+
+#walletPanel {
+    position: fixed;
+
+    top: 95px;
+    right: 25px;
+
+    z-index: 50;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 8px;
+}
+
+#walletAddress {
+    padding: 7px 12px;
+
+    border-radius: 999px;
+
+    background: rgba(5, 5, 20, 0.7);
+
+    border: 1px solid rgba(130, 100, 255, 0.3);
+
+    color: rgba(255,255,255,0.55);
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    backdrop-filter: blur(10px);
+}
+
+
+/* =========================
+   START SCREEN
+========================= */
+
+#startScreen {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 20;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(70, 40, 160, 0.18),
+            transparent 45%
+        ),
+        #02020a;
+}
+
+#startScreen h1 {
+    margin-top: 12px;
+
+    font-size: clamp(42px, 8vw, 110px);
+
+    letter-spacing: 8px;
+
+    font-weight: 900;
+
+    text-shadow:
+        0 0 15px rgba(130,90,255,0.8),
+        0 0 45px rgba(100,50,255,0.5);
+}
+
+#startScreen p {
+    margin-top: 20px;
+
+    color: rgba(255,255,255,0.45);
+
+    letter-spacing: 4px;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+#playButton,
+#restartButton,
+#retryButton,
+#freeRetryButton {
+
+    margin-top: 20px;
+
+    padding: 15px 35px;
+
+    border: 1px solid rgba(160,130,255,0.7);
+
+    border-radius: 10px;
+
+    background: rgba(100,60,220,0.25);
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#playButton {
+    margin-top: 35px;
+}
+
+#playButton:hover,
+#restartButton:hover,
+#retryButton:hover,
+#freeRetryButton:hover {
+
+    background: rgba(120,80,255,0.45);
+
+    box-shadow:
+        0 0 30px rgba(120,80,255,0.5);
+
+    transform: translateY(-2px);
+}
+
+#freeRetryButton {
+    background: rgba(255,255,255,0.05);
+
+    border-color: rgba(255,255,255,0.2);
+}
+
+
+/* =========================
+   TON
+========================= */
+
+.ton-badge {
+
+    margin-top: 18px;
+
+    padding: 7px 14px;
+
+    border: 1px solid rgba(255,255,255,0.18);
+
+    border-radius: 999px;
+
+    background: rgba(255,255,255,0.05);
+
+    color: rgba(255,255,255,0.65);
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+.ton-badge strong {
+    color: white;
+
+    font-weight: 800;
+}
+
+.ton-info {
+
+    margin-top: 12px;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: rgba(120,190,255,0.65);
+}
+
+
+/* =========================
+   HINT
+========================= */
+
+.hint {
+
+    margin-top: 25px;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: rgba(255,255,255,0.25);
+}
+
+
+/* =========================
+   GAME OVER
+========================= */
+
+#gameOver {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 30;
+
+    display: none;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    background: rgba(2,2,10,0.75);
+
+    backdrop-filter: blur(8px);
+}
+
+#gameOver h2 {
+
+    font-size: 45px;
+
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 25px rgba(140,100,255,0.8);
+}
+
+#finalScore {
+
+    margin-top: 20px;
+
+    font-size: 18px;
+
+    color: rgba(255,255,255,0.6);
+
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   LEADERBOARD
+========================= */
+
+#leaderboard {
+
+    position: fixed;
+
+    left: 25px;
+    bottom: 25px;
+
+    z-index: 15;
+
+    width: 320px;
+
+    padding: 16px;
+
+    background: rgba(5,5,20,0.72);
+
+    border: 1px solid rgba(130,100,255,0.3);
+
+    border-radius: 14px;
+
+    backdrop-filter: blur(12px);
+}
+
+.leaderboard-title {
+
+    margin-bottom: 12px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    color: white;
+}
+
+.leaderboard-header,
+.leaderboard-row {
+
+    display: grid;
+
+    grid-template-columns:
+        45px
+        1fr
+        65px;
+
+    gap: 8px;
+
+    align-items: center;
+}
+
+.leaderboard-header {
+
+    padding-bottom: 7px;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+
+    color: rgba(255,255,255,0.3);
+}
+
+.leaderboard-row {
+
+    padding: 7px 0;
+
+    font-size: 10px;
+
+    color: rgba(255,255,255,0.7);
+}
+
+.leaderboard-row span:nth-child(2) {
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.leaderboard-row span:last-child {
+
+    text-align: right;
+
+    color: white;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    #hud {
+
+        top: 15px;
+
+        left: 12px;
+
+        right: 12px;
+    }
+
+    .hud-item {
+
+        min-width: 0;
+
+        padding: 8px 10px;
+
+        font-size: 8px;
+
+        letter-spacing: 2px;
+    }
+
+    .hud-item span {
+
+        font-size: 16px;
+    }
+
+    #walletPanel {
+
+        top: 80px;
+
+        right: 12px;
+    }
+
+    #startScreen h1 {
+
+        font-size:
+            clamp(34px, 11vw, 65px);
+
+        letter-spacing: 4px;
+    }
+
+    #startScreen p {
+
+        font-size: 9px;
+
+        letter-spacing: 2px;
+    }
+
+    #leaderboard {
+
+        left: 12px;
+
+        right: 12px;
+
+        bottom: 12px;
+
+        width: auto;
+    }
+
+    #gameOver h2 {
+
+        font-size: 32px;
+    }
+}
